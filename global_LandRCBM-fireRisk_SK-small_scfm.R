@@ -32,14 +32,14 @@ out <- SpaDES.project::setupProject(
     "PredictiveEcology/Biomass_core@development",
     "PredictiveEcology/CBM_defaults@development",
     "PredictiveEcology/CBM_dataPrep@development",
-    "PredictiveEcology/LandRCBM_split3pools@main",
+    "PredictiveEcology/LandRCBM_split3pools@development",
     "PredictiveEcology/CBM_core@development",
     file.path("PredictiveEcology/scfm@development/modules",
               c("scfmDataPrep",
                 "scfmIgnition", "scfmEscape", "scfmSpread",
                 "scfmDiagnostics")),
-    "PredictiveEcology/scfm_burnProbability@main",
-    "PredictiveEcology/LandRCBM_fireRisk@main"
+    "PredictiveEcology/scfm_burnProbability@development",
+    "PredictiveEcology/LandRCBM_fireRisk@development"
   ),
   
   params = list(

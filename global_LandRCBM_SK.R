@@ -34,7 +34,7 @@ out <- SpaDES.project::setupProject(
     "PredictiveEcology/Biomass_yieldTables@development",
     "PredictiveEcology/Biomass_core@development",
     "PredictiveEcology/CBM_dataPrep@development",
-    "PredictiveEcology/LandRCBM_split3pools@main",
+    "PredictiveEcology/LandRCBM_split3pools@development",
     "PredictiveEcology/CBM_core@development"
   ),
   
