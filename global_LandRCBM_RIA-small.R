@@ -27,15 +27,15 @@ out <- SpaDES.project::setupProject(
   ),
   times = list(start = 2020, end = 2022),
   modules = c(
+    "PredictiveEcology/CBM_defaults@development",
+    "PredictiveEcology/CBM_dataPrep@development",
+    "PredictiveEcology/CBM_core@development",
+    "PredictiveEcology/LandRCBM_split3pools@development",
     "PredictiveEcology/Biomass_borealDataPrep@development",
     "PredictiveEcology/Biomass_speciesFactorial@development",
     "PredictiveEcology/Biomass_speciesParameters@development",
     "PredictiveEcology/Biomass_yieldTables@development",
-    "PredictiveEcology/Biomass_core@development",
-    "PredictiveEcology/CBM_defaults@development",
-    "PredictiveEcology/CBM_dataPrep@development",
-    "PredictiveEcology/CBM_core@development",
-    "PredictiveEcology/LandRCBM_split3pools@development"
+    "PredictiveEcology/Biomass_core@development"
   ),
   
   params = list(
@@ -67,10 +67,10 @@ out <- SpaDES.project::setupProject(
     )
   ),
   
-  packages = c("reproducible", "googledrive", "sf", "terra", "PredictiveEcology/LandR@development"),
+  packages = c("reproducible", "googledrive", "sf", "PredictiveEcology/LandR@development"),
   
   # Study area is a small area in the RIA
-  studyArea = {
+  studyAreaPolygon = {
     reproducible::prepInputs(
       url = "https://drive.google.com/file/d/1LxacDOobTrRUppamkGgVAUFIxNT4iiHU",
       destinationPath = paths$inputPath,
@@ -80,25 +80,11 @@ out <- SpaDES.project::setupProject(
       sf::st_union() |> sf::st_as_sf() |>
       sf::st_crop(c(xmin = 1000000, xmax = 1200000, ymin = 1100000, ymax = 1300000))
   },
-  studyArea_biomassParam = studyArea,
-  rasterToMatch = {
-    sa <- terra::vect(studyArea)
-    targetCRS <- terra::crs(sa)
-    rtm <- terra::rast(sa, res = c(250, 250))
-    terra::crs(rtm) <- targetCRS
-    rtm[] <- 1
-    rtm <- terra::mask(rtm, sa)
-    rtm
-  },
-  rasterToMatch_biomassParam = rasterToMatch, 
-  masterRaster = rasterToMatch,
+  masterRasterTemplate = "SCANFI",
+  masterRasterRes      = 240,
   
-  sppEquiv = {
-    speciesInStudy <- LandR::speciesInStudyArea(studyArea, dPath = paths$inputPath)
-    species <- LandR::equivalentName(speciesInStudy$speciesList, df = LandR::sppEquivalencies_CA, "LandR")
-    sppEquiv <- LandR::sppEquivalencies_CA[LandR %in% species]
-    sppEquiv <- sppEquiv[KNN != "" & LANDIS_traits != ""] #avoid a bug with shore pine
-  }
+  # Set species equivalencies
+  sppEquiv = LandR::sppEquivalencies_CA[!is.na(SCANFI) & SCANFI != ""]
 )
 
 out$loadOrder <- unlist(out$modules)
