@@ -35,7 +35,7 @@ out <- SpaDES.project::setupProject(
     "PredictiveEcology/CBM_defaults@development",
     "PredictiveEcology/CBM_dataPrep@development",
     "PredictiveEcology/CBM_core@development",
-    "PredictiveEcology/LandRCBM_split3pools@main"
+    "PredictiveEcology/LandRCBM_split3pools@development"
   ),
   
   params = list(
