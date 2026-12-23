@@ -27,15 +27,15 @@ out <- SpaDES.project::setupProject(
   ),
   times = list(start = 2000, end = 2020),
   modules = c(
+    "PredictiveEcology/CBM_defaults@development",
+    "PredictiveEcology/CBM_dataPrep@development",
+    "PredictiveEcology/CBM_core@development",
     "PredictiveEcology/Biomass_borealDataPrep@development",
     "PredictiveEcology/Biomass_speciesFactorial@development",
     "PredictiveEcology/Biomass_speciesParameters@development",
-    "PredictiveEcology/CBM_defaults@development",
     "PredictiveEcology/Biomass_yieldTables@development",
     "PredictiveEcology/Biomass_core@development",
-    "PredictiveEcology/CBM_dataPrep@development",
-    "PredictiveEcology/LandRCBM_split3pools@main",
-    "PredictiveEcology/CBM_core@development"
+    "PredictiveEcology/LandRCBM_split3pools@development"
   ),
   
   params = list(
