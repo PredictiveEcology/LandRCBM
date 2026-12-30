@@ -27,15 +27,15 @@ out <- SpaDES.project::setupProject(
   ),
   times = list(start = 2000, end = 2020),
   modules = c(
+    "PredictiveEcology/CBM_defaults@development",
+    "PredictiveEcology/CBM_dataPrep@development",
+    "PredictiveEcology/CBM_core@development",
+    "PredictiveEcology/LandRCBM_split3pools@development",
     "PredictiveEcology/Biomass_borealDataPrep@development",
     "PredictiveEcology/Biomass_speciesFactorial@development",
     "PredictiveEcology/Biomass_speciesParameters@development",
-    "PredictiveEcology/CBM_defaults@development",
     "PredictiveEcology/Biomass_yieldTables@development",
-    "PredictiveEcology/Biomass_core@development",
-    "PredictiveEcology/CBM_dataPrep@development",
-    "PredictiveEcology/LandRCBM_split3pools@main",
-    "PredictiveEcology/CBM_core@development"
+    "PredictiveEcology/Biomass_core@development"
   ),
   
   params = list(
@@ -69,44 +69,17 @@ out <- SpaDES.project::setupProject(
     )
   ),
   
-  packages = c("reproducible", "googledrive", "sf", "terra", "PredictiveEcology/LandR@development"),
+  packages = c("PredictiveEcology/LandR@development"),
   
   # Study area is SK
-  studyArea = {
-    # saskatchewan boundaries
-    sk <- reproducible::prepInputs(
-      url = "https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lpr_000a21a_e.zip",
-      destinationPath = paths$inputPath)
-    sk <- sk[sk$PRENAME == "Saskatchewan",]
-    # get ecozones
-    eco <- reproducible::prepInputs(
-      url = "http://sis.agr.gc.ca/cansis/nsdb/ecostrat/zone/ecozone_shp.zip",
-      destinationPath = paths$inputPath, projectTo = sk)
-    sa <- reproducible::postProcessTo(eco, cropTo = sk, maskTo = sk) |>
-      reproducible::Cache() |>
-      sf::st_union() |>
-      sf::st_as_sf() |> sf::st_buffer(-125)
-    sa
-  },
-  studyArea_biomassParam = studyArea,
-  rasterToMatch = {
-    sa <- terra::vect(studyArea)
-    rtm <- terra::rast(sa, res = c(250, 250))
-    terra::crs(rtm) <- terra::crs(sa)
-    sa$id <- 1
-    rtm <- terra::rasterize(sa, rtm, field = "id", touches = FALSE)
-    rtm
-  },
-  masterRaster = rasterToMatch,
+  studyAreaAdmin       = "SK",
+  masterRasterTemplate = "SCANFI",
+  masterRasterRes      = 240,
   
-  sppEquiv = {
-    speciesInStudy <- LandR::speciesInStudyArea(studyArea, dPath = paths$inputPath)
-    species <- LandR::equivalentName(speciesInStudy$speciesList, df = LandR::sppEquivalencies_CA, "LandR")
-    sppEquiv <- LandR::sppEquivalencies_CA[LandR %in% species]
-    sppEquiv <- sppEquiv[KNN != "" & LANDIS_traits != ""] #avoid a bug with shore pine
-  }
+  # Set species equivalencies: avoid a bug with shore pine
+  sppEquiv = LandR::sppEquivalencies_CA[!is.na(SCANFI) & SCANFI != ""]
 )
- 
+
 out$loadOrder <- unlist(out$modules)
 
 initOut <- SpaDES.core::simInit2(out)
