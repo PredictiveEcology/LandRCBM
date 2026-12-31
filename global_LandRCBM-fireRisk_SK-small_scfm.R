@@ -105,6 +105,7 @@ out <- SpaDES.project::setupProject(
       crs = "EPSG:4326"
     ), 
     size = 3 * 10^7, seed = 7351),
+  
   masterRasterTemplate = "SCANFI",
   masterRasterRes      = 240,
   
