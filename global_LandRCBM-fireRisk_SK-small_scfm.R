@@ -94,19 +94,16 @@ out <- SpaDES.project::setupProject(
     )
   ),
   
-  packages = c("PredictiveEcology/LandR@development", "sf"),
+  packages = c("PredictiveEcology/LandR@development", "terra"),
   
   # Study area is near La Ronge, SK -- boreal forest
-  studyAreaPolygon = {
-    LandR::randomStudyArea(
-      center = terra::vect(
-        data.frame(lon = -105.3, lat = 55.1),
-        geom = c("lon", "lat"),
-        crs = "EPSG:4326"
-      ), 
-      size = 3 * 10^7, seed = 7351) |>
-      sf::st_as_sf()
-  },
+  studyAreaPolygon = LandR::randomStudyArea(
+    center = terra::vect(
+      data.frame(lon = -105.3, lat = 55.1),
+      geom = c("lon", "lat"),
+      crs = "EPSG:4326"
+    ), 
+    size = 3 * 10^7, seed = 7351),
   masterRasterTemplate = "SCANFI",
   masterRasterRes      = 240,
   
