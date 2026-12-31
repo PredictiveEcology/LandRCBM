@@ -35,6 +35,7 @@ out <- SpaDES.project::setupProject(
     "PredictiveEcology/Biomass_speciesFactorial@development",
     "PredictiveEcology/Biomass_speciesParameters@development",
     "PredictiveEcology/Biomass_yieldTables@development",
+    "PredictiveEcology/Biomass_regeneration@development",
     "PredictiveEcology/Biomass_core@development",
     file.path("PredictiveEcology/scfm@development/modules",
               c("scfmDataPrep",
@@ -123,3 +124,4 @@ out$loadOrder <- unlist(out$modules)
 
 initOut <- SpaDES.core::simInit2(out)
 simOut <- SpaDES.core::spades(initOut)
+
